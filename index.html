@@ -90,14 +90,14 @@ let editRecordId=null;
 const sizeOptions=products;
 function itemRows(items=[]){
  const src=items.length?items:[{product:products[0],qty:1}];
- return '<div class="field" style="grid-column:1/-1;display:block;min-width:0"><label style="display:block;margin-bottom:8px">Products and quantities</label><div id="erpItems" style="display:block;width:100%">'+src.map(x=>itemRow(x)).join('')+'</div></div>';
+ return '<div class="field" style="grid-column:1/-1;display:block!important;visibility:visible!important;min-width:0"><label style="display:block;margin-bottom:8px">Products and quantities</label><button type="button" class="btn light" style="display:block!important;visibility:visible!important;width:100%;min-height:48px;margin:8px 0 12px;background:#eef2f8;color:#172b4d;border:1px solid #cbd5e1" onclick="addItemRow()">＋ Add another product</button><div id="erpItems" style="display:block;width:100%">'+src.map(x=>itemRow(x)).join('')+'</div></div>';
 }
 function itemRow(x={}){return '<div class="erp-item" style="display:grid;grid-template-columns:1fr 110px 38px;gap:7px;margin:7px 0"><select name="itemProduct">'+products.map(p=>'<option '+(p===x.product?'selected':'')+'>'+esc(p)+'</option>').join('')+'</select><input name="itemQty" type="number" min="0.01" step="0.01" required placeholder="Qty" value="'+esc(x.qty??1)+'"><button type="button" class="btn light" onclick="this.parentElement.remove()">✕</button></div>'}
 function addItemRow(){document.getElementById('erpItems').insertAdjacentHTML('beforeend',itemRow());}
 function openForm(t,id=null){
  formType=t;editRecordId=id;
  const old=id?records[t].find(x=>String(x.id)===String(id)):null;
- document.getElementById('modalTitle').textContent=(old?'Edit ':'Add ')+t+' record';document.getElementById('addOrderItemTop').style.display=(t==='Orders'||t==='Sales')?'block':'none';
+ document.getElementById('modalTitle').textContent=(old?'Edit ':'Add ')+t+' record';document.getElementById('addOrderItemTop').style.display='none';
  document.getElementById('gstHint').style.display=['Sales','Purchases'].includes(t)?'block':'none';
  let defs=fieldDefs(t);
  if(t==='Orders'||t==='Sales'){
