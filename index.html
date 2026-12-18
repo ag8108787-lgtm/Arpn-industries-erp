@@ -140,7 +140,7 @@ function table(rows,type){
   let cells=cols.map(c=>'<td>'+(c==='total'||c==='amount'||c==='cost'?money(r[c]):esc(r[c]??'—'))+'</td>').join('');
   if(type==='Production')cells+='<td>'+products.map(p=>esc(p.replace('Puja Ghee ','')+': '+Number(r.sizeQty?.[p]||0)+'kg')).join('<br>')+'</td>';
   else if(details)cells+='<td>'+details+'</td>';
-  return '<tr><td class="action-cell"><button type="button" class="btn light erp-edit" onclick="window.openForm(&quot;'+esc(type)+'&quot;,&quot;'+esc(r.id)+'&quot;)">Edit</button> <button type="button" class="btn light erp-delete" onclick="window.deleteRecord(&quot;'+esc(type)+'&quot;,&quot;'+esc(r.id)+'&quot;)">Delete</button></td>'+cells+'</tr>';
+  return '<tr><td class="action-cell"><button type="button" class="btn light erp-edit" data-record-type="'+esc(type)+'" data-record-id="'+esc(r.id)+'">Edit</button> <button type="button" class="btn light erp-delete" data-record-type="'+esc(type)+'" data-record-id="'+esc(r.id)+'">Delete</button></td>'+cells+'</tr>';
  }).join('');
  let heads='<th class="action-cell">ACTIONS</th>'+cols.map(c=>'<th>'+c.toUpperCase()+'</th>').join('')+(type==='Production'?'<th>OUTPUT BY SIZE</th>':(type==='Orders'||type==='Sales'?'<th>ITEMS</th>':''));
  return '<table><thead><tr>'+heads+'</tr></thead><tbody>'+body+'</tbody></table>';
@@ -241,7 +241,17 @@ document.getElementById('nav')?.addEventListener('click',function(event){
 /* Explicitly expose record actions for mobile browsers and inline handlers. */
 window.openForm = openForm;
 window.deleteRecord = deleteRecord;
-/* Edit/Delete use direct inline handlers to avoid delegated-click interception. */
+/* Mobile-safe delegated handlers: table rows are rebuilt with innerHTML, so bind at document level. */
+document.addEventListener('click',function(event){
+ const button=event.target.closest('button.erp-edit,button.erp-delete');
+ if(!button)return;
+ event.preventDefault();
+ event.stopPropagation();
+ const type=button.dataset.recordType, id=button.dataset.recordId;
+ if(!type || !id){alert('Record details are missing. Please refresh and try again.');return;}
+ if(button.classList.contains('erp-edit')) window.openForm(type,id);
+ else window.deleteRecord(type,id);
+},true);
 /* Re-render after installing the upgraded table with Edit/Delete actions. */
 render();
 </script>
