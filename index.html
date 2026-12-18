@@ -238,6 +238,9 @@ document.getElementById('nav')?.addEventListener('click',function(event){
  page=button.dataset.page;
  render();
 },true);
+/* Explicitly expose record actions for mobile browsers and inline handlers. */
+window.openForm = openForm;
+window.deleteRecord = deleteRecord;
 /* Delegated Edit/Delete click handling for mobile and desktop. */
 document.addEventListener('click',function(event){
  const edit=event.target.closest('button.erp-edit');
