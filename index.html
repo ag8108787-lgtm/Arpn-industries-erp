@@ -61,7 +61,8 @@ async function login(){if(!sb){msg('Cloud is not configured. Complete SETUP.md f
  const {data,error}=await sb.auth.signInWithPassword({email:email.value,password:password.value});if(error){msg(error.message);return}document.getElementById('auth').classList.add('hidden');document.getElementById('app').classList.remove('hidden');await loadAll();}
 document.getElementById('loginBtn').onclick=login;
 async function loadAll(){for(const m of modules){const {data,error}=await sb.from('erp_records').select('*').eq('module',m).order('created_at',{ascending:false});if(error){alert('Could not load '+m+': '+error.message);continue}records[m]=(data||[]).map(x=>({...x.payload,id:x.id,created_at:x.created_at}));}render()}
-async function currentUserId(){const {data,error}=await sb.auth.getUser();if(error)throw error;if(!data?.user?.id)throw new Error('Your session has expired. Please sign in again.');return data.user.id}\nasync function addRecord(module,payload){const owner_id=await currentUserId();const {error}=await sb.from('erp_records').insert({module,payload,owner_id});if(error)throw error;await loadAll()}
+async function currentUserId(){const {data,error}=await sb.auth.getUser();if(error)throw error;if(!data?.user?.id)throw new Error('Your session has expired. Please sign in again.');return data.user.id}
+async function addRecord(module,payload){const owner_id=await currentUserId();const {error}=await sb.from('erp_records').insert({module,payload,owner_id});if(error)throw error;await loadAll()}
 function sum(m){return records[m].reduce((a,r)=>a+Number(r.total||r.amount||0),0)}
 function render(){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const m=document.getElementById('main');
 if(page==='Dashboard'){m.innerHTML=`<div class="topline"><div><h1>Business Overview</h1><div class="sub">Your puja-ghee business at a glance</div></div><span class="status ok">Cloud connected</span></div><div class="cards">${[['Sales recorded',money(sum('Sales'))],['Orders',records.Orders.length],['Purchases',money(sum('Purchases'))],['Expenses',money(sum('Expenses'))]].map(x=>`<div class="card"><div class="klabel">${x[0]}</div><div class="kvalue">${x[1]}</div><div class="kfoot">Cloud-saved records</div></div>`).join('')}</div><div class="grid2"><div class="panel"><h3>Quick actions</h3><div class="quick">${modules.map(x=>`<button onclick="openForm('${x}')">＋ ${x}<span>Add a new ${x.toLowerCase()} record</span></button>`).join('')}</div></div><div class="panel"><h3>Recent activity</h3>${recent()}</div></div><div class="hint">Cloud data is saved to your Supabase project. Keep the project credentials private and retain periodic exports.</div>`;
@@ -179,7 +180,8 @@ document.getElementById('recordForm').addEventListener('submit',async e=>{
    if(error)throw error;
    if(!data)throw new Error('No record was updated. The record may not exist, or Supabase Row Level Security is blocking UPDATE for this signed-in user. Check the erp_records UPDATE policy in Supabase.');
   }else{
-   const owner_id=await currentUserId();\n   const {error}=await sb.from('erp_records').insert({module:formType,payload:r,owner_id});
+   const owner_id=await currentUserId();
+   const {error}=await sb.from('erp_records').insert({module:formType,payload:r,owner_id});
    if(error)throw error;
   }
   editRecordId=null;closeModal();await loadAll();
