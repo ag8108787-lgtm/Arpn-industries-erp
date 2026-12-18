@@ -140,7 +140,7 @@ function table(rows,type){
   let cells=cols.map(c=>'<td>'+(c==='total'||c==='amount'||c==='cost'?money(r[c]):esc(r[c]??'—'))+'</td>').join('');
   if(type==='Production')cells+='<td>'+products.map(p=>esc(p.replace('Puja Ghee ','')+': '+Number(r.sizeQty?.[p]||0)+'kg')).join('<br>')+'</td>';
   else if(details)cells+='<td>'+details+'</td>';
-  return '<tr><td class="action-cell"><button class="btn light" onclick="openForm(\''+type+'\','+JSON.stringify(r.id)+')">Edit</button> <button class="btn light" onclick="deleteRecord(\''+type+'\','+JSON.stringify(r.id)+')">Delete</button></td>'+cells+'</tr>';
+  return '<tr><td class="action-cell"><button type="button" class="btn light erp-edit" data-module="'+esc(type)+'" data-record-id="'+esc(r.id)+'">Edit</button> <button type="button" class="btn light erp-delete" data-module="'+esc(type)+'" data-record-id="'+esc(r.id)+'">Delete</button></td>'+cells+'</tr>';
  }).join('');
  let heads='<th class="action-cell">ACTIONS</th>'+cols.map(c=>'<th>'+c.toUpperCase()+'</th>').join('')+(type==='Production'?'<th>OUTPUT BY SIZE</th>':(type==='Orders'||type==='Sales'?'<th>ITEMS</th>':''));
  return '<table><thead><tr>'+heads+'</tr></thead><tbody>'+body+'</tbody></table>';
@@ -237,6 +237,18 @@ document.getElementById('nav')?.addEventListener('click',function(event){
  event.preventDefault();
  page=button.dataset.page;
  render();
+},true);
+/* Delegated Edit/Delete click handling for mobile and desktop. */
+document.addEventListener('click',function(event){
+ const edit=event.target.closest('button.erp-edit');
+ const del=event.target.closest('button.erp-delete');
+ const button=edit||del;
+ if(!button)return;
+ event.preventDefault();event.stopImmediatePropagation();
+ const module=button.dataset.module,id=button.dataset.recordId;
+ if(!module||!id){alert('This record button is missing its record details.');return;}
+ if(edit){try{window.openForm(module,id);}catch(error){alert('Could not open record: '+(error?.message||error));}}
+ else{try{window.deleteRecord(module,id);}catch(error){alert('Could not delete record: '+(error?.message||error));}}
 },true);
 /* Re-render after installing the upgraded table with Edit/Delete actions. */
 render();
