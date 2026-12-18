@@ -83,4 +83,100 @@ function filterRows(){let q=document.getElementById('search').value.toLowerCase(
 function exportCSV(type){let rows=type?records[type]:modules.flatMap(k=>records[k].map(r=>({_module:k,...r})));if(!rows.length){alert('No records to export');return}let keys=[...new Set(rows.flatMap(r=>Object.keys(r)))];let csv=[keys.join(','),...rows.map(r=>keys.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='arpn-'+(type||'all-records').toLowerCase()+'.csv';a.click();URL.revokeObjectURL(a.href)}
 document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>{page=b.dataset.page;render()}));
 </script>
+
+<script>
+/* Arpn ERP upgrade: multi-item orders/invoices, size-wise production, record editing/deletion, calculated stock. */
+let editRecordId=null;
+const sizeOptions=products;
+function itemRows(items=[]){
+ const src=items.length?items:[{product:products[0],qty:1}];
+ return '<div class="field" style="grid-column:1/-1"><label>Products and quantities</label><div id="erpItems">'+src.map(x=>itemRow(x)).join('')+'</div><button type="button" class="btn light" style="margin-top:8px" onclick="addItemRow()">＋ Add another product</button></div>';
+}
+function itemRow(x={}){return '<div class="erp-item" style="display:grid;grid-template-columns:1fr 110px 38px;gap:7px;margin:7px 0"><select name="itemProduct">'+products.map(p=>'<option '+(p===x.product?'selected':'')+'>'+esc(p)+'</option>').join('')+'</select><input name="itemQty" type="number" min="0.01" step="0.01" required placeholder="Qty" value="'+esc(x.qty??1)+'"><button type="button" class="btn light" onclick="this.parentElement.remove()">✕</button></div>'}
+function addItemRow(){document.getElementById('erpItems').insertAdjacentHTML('beforeend',itemRow());}
+function openForm(t,id=null){
+ formType=t;editRecordId=id;
+ const old=id?records[t].find(x=>String(x.id)===String(id)):null;
+ document.getElementById('modalTitle').textContent=(old?'Edit ':'Add ')+t+' record';
+ document.getElementById('gstHint').style.display=['Sales','Purchases'].includes(t)?'block':'none';
+ let defs=fieldDefs(t);
+ if(t==='Orders'||t==='Sales'){
+   let base=defs.filter(d=>!['product','qty'].includes(d[0]));
+   let html=base.map(([n,l,k,o])=>'<div class="field"><label>'+l+'</label>'+(k==='select'?'<select name="'+n+'">'+o.map(v=>'<option '+(old&&String(old[n])===String(v)?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select>':'<input name="'+n+'" type="'+k+'" '+(k==='number'?'min="0" step="0.01"':'')+' value="'+esc(old?.[n]??(n==='date'?new Date().toISOString().slice(0,10):''))+'" '+(['date','party'].includes(n)?'required':'')+'></div>').join('');
+   html+=itemRows(old?.items|| (old?.product?[{product:old.product,qty:old.qty}]:[]));
+   document.getElementById('formFields').innerHTML=html;
+ }else if(t==='Production'){
+   let base=defs.filter(d=>!['product','qty'].includes(d[0]));
+   let html=base.map(([n,l,k])=>'<div class="field"><label>'+l+'</label><input name="'+n+'" type="'+k+'" value="'+esc(old?.[n]??(n==='date'?new Date().toISOString().slice(0,10):''))+'"></div>').join('');
+   html+='<div class="field" style="grid-column:1/-1"><label>Production output (kg) — enter each size produced</label></div>';
+   products.forEach((p,i)=>{let key='size_'+i;html+='<div class="field"><label>'+p+' (kg)</label><input name="'+key+'" type="number" min="0" step="0.01" value="'+esc(old?.sizeQty?.[p]??0)+'"></div>'});
+   document.getElementById('formFields').innerHTML=html;
+ }else{
+   document.getElementById('formFields').innerHTML=defs.map(([n,l,k,o])=>'<div class="field"><label>'+l+'</label>'+(k==='select'?'<select name="'+n+'">'+o.map(v=>'<option '+(old&&String(old[n])===String(v)?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select>':'<input name="'+n+'" type="'+k+'" '+(k==='number'?'min="0" step="0.01"':'')+' value="'+esc(old?.[n]??(n==='date'?new Date().toISOString().slice(0,10):''))+'"></div>').join('');
+ }
+ document.getElementById('modal').classList.add('show');
+}
+function kgPerUnit(p){let m=String(p||'').match(/(\d+)\s*(g|kg)/i);if(!m)return 0;return m[2].toLowerCase()==='kg'?Number(m[1]):Number(m[1])/1000}
+function stockSummary(){
+ let out=Object.fromEntries(products.map(p=>[p,0]));
+ records.Production.forEach(r=>{if(r.sizeQty){products.forEach(p=>out[p]+=Number(r.sizeQty[p]||0))}else if(r.product)out[r.product]+=Number(r.qty||0)*kgPerUnit(r.product)});
+ records.Sales.forEach(r=>{let its=r.items|| (r.product?[{product:r.product,qty:r.qty}]:[]);its.forEach(i=>{if(out[i.product]!==undefined)out[i.product]-=Number(i.qty||0)*kgPerUnit(i.product)})});
+ return out;
+}
+function table(rows,type){
+ if(!rows.length)return '<div class="empty">No records yet. Add your first record.</div>';
+ if(type==='Inventory'){
+  let finished=stockSummary();
+  let raw={};records.Purchases.forEach(r=>{let k=r.name||'Unspecified';raw[k]=(raw[k]||0)+Number(r.qty||0)});
+  let body=Object.entries(raw).map(([k,v])=>'<tr><td>'+esc(k)+'</td><td>Purchased</td><td>'+v+'</td><td>As entered</td><td>—</td></tr>').join('');
+  body+=products.map(p=>'<tr><td>'+esc(p)+'</td><td>Finished goods</td><td>'+finished[p].toFixed(2)+'</td><td>kg</td><td>Production − invoiced sales</td></tr>').join('');
+  return '<table><thead><tr><th>ITEM</th><th>CATEGORY</th><th>AVAILABLE</th><th>UNIT</th><th>CALCULATION</th></tr></thead><tbody>'+body+'</tbody></table><div class="hint">Finished-goods stock is calculated in kg. Raw-material stock currently reflects purchases only; production consumption will be automated after the exact recipe is confirmed.</div>';
+ }
+ let cols=type==='Production'?['date','batch','cost']:['date','ref','party','total','status'];
+ let body=rows.map(r=>{
+  let details=type==='Orders'||type==='Sales'?(r.items|| (r.product?[{product:r.product,qty:r.qty}]:[])).map(i=>esc(i.product)+' × '+esc(i.qty)).join('<br>'):'';
+  let cells=cols.map(c=>'<td>'+(c==='total'||c==='amount'||c==='cost'?money(r[c]):esc(r[c]??'—'))+'</td>').join('');
+  if(type==='Production')cells+='<td>'+products.map(p=>esc(p.replace('Puja Ghee ','')+': '+Number(r.sizeQty?.[p]||0)+'kg')).join('<br>')+'</td>';
+  else if(details)cells+='<td>'+details+'</td>';
+  return '<tr>'+cells+'<td><button class="btn light" onclick="openForm(\''+type+'\','+JSON.stringify(r.id)+')">Edit</button> <button class="btn light" onclick="deleteRecord(\''+type+'\','+JSON.stringify(r.id)+')">Delete</button></td></tr>';
+ }).join('');
+ let heads=cols.map(c=>'<th>'+c.toUpperCase()+'</th>').join('')+(type==='Production'?'<th>OUTPUT BY SIZE</th>':(type==='Orders'||type==='Sales'?'<th>ITEMS</th>':''))+'<th>ACTIONS</th>';
+ return '<table><thead><tr>'+heads+'</tr></thead><tbody>'+body+'</tbody></table>';
+}
+async function deleteRecord(t,id){
+ if(!confirm('Delete this '+t+' record? This cannot be undone.'))return;
+ const {error}=await sb.from('erp_records').delete().eq('id',id).eq('module',t);
+ if(error){alert('Delete failed: '+error.message);return}await loadAll();
+}
+document.getElementById('recordForm').addEventListener('submit',async e=>{
+ e.preventDefault();e.stopImmediatePropagation();
+ let fd=new FormData(e.target),r=Object.fromEntries(fd.entries());
+ ['qty','rate','amount','cost','gstRate','payment'].forEach(k=>{if(r[k]!==undefined)r[k]=Number(r[k])});
+ if(formType==='Orders'||formType==='Sales'){
+  let ps=fd.getAll('itemProduct'),qs=fd.getAll('itemQty');
+  r.items=ps.map((p,i)=>({product:p,qty:Number(qs[i]||0)})).filter(x=>x.qty>0);
+  if(!r.items.length){alert('Add at least one product and quantity.');return}
+  delete r.product;delete r.qty;
+  if(formType==='Sales'){
+   let base=r.items.reduce((s,x)=>s+x.qty*Number(r.rate||0),0),tax=base*Number(r.gstRate||0)/100;
+   r.subtotal=base;r.gst=tax;r.total=base+tax;r.cgst=r.supply?.startsWith('Intra')?tax/2:0;r.sgst=r.cgst;r.igst=r.supply?.startsWith('Inter')?tax:0;
+  }
+ }else if(formType==='Production'){
+  r.sizeQty={};products.forEach((p,i)=>r.sizeQty[p]=Number(fd.get('size_'+i)||0));
+  r.qty=Object.values(r.sizeQty).reduce((a,b)=>a+b,0);
+  if(r.qty<=0){alert('Enter production kg for at least one size.');return}
+ }else if(formType==='Expenses')r.total=r.amount;
+ try{
+  let result;
+  if(editRecordId){
+   const {error}=await sb.from('erp_records').update({payload:r}).eq('id',editRecordId).eq('module',formType);
+   if(error)throw error;
+  }else{
+   const {error}=await sb.from('erp_records').insert({module:formType,payload:r});
+   if(error)throw error;
+  }
+  editRecordId=null;closeModal();await loadAll();
+ }catch(err){alert('Save failed: '+err.message)}
+},true);
+</script>
 </body></html>
