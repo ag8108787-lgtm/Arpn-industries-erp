@@ -179,4 +179,23 @@ document.getElementById('recordForm').addEventListener('submit',async e=>{
  }catch(err){alert('Save failed: '+err.message)}
 },true);
 </script>
+<script>
+const _erpTable=table;
+const _erpFieldDefs=fieldDefs;
+fieldDefs=function(t){let d=_erpFieldDefs(t);if(t==='Orders')d=d.map(x=>x[0]==='status'?[...x.slice(0,3),[...x[3],'Completed']]:x);return d};
+table=function(rows,type){
+ if(type==='Inventory'){
+  let finished=stockSummary(),raw={};
+  records.Purchases.forEach(r=>{let k=r.name||'Unspecified';raw[k]=(raw[k]||0)+Number(r.qty||0)});
+  let body=Object.entries(raw).map(([k,v])=>'<tr><td>'+esc(k)+'</td><td>Purchased</td><td>'+v+'</td><td>As entered</td><td>—</td></tr>').join('');
+  body+=products.map(p=>'<tr><td>'+esc(p)+'</td><td>Finished goods</td><td>'+finished[p].toFixed(2)+'</td><td>kg</td><td>Production − invoiced sales</td></tr>').join('');
+  return '<table><thead><tr><th>ITEM</th><th>CATEGORY</th><th>AVAILABLE</th><th>UNIT</th><th>CALCULATION</th></tr></thead><tbody>'+body+'</tbody></table><div class="hint">Finished stock is calculated in kg. Raw-material stock currently reflects purchases only; production consumption awaits the confirmed recipe.</div>';
+ }
+ if(type==='Orders'){
+  let active=rows.filter(r=>r.status!=='Completed'),archived=rows.filter(r=>r.status==='Completed');
+  return '<h3>Active orders</h3>'+_erpTable(active,'Orders')+'<h3 style="margin-top:22px">Completed orders archive</h3>'+_erpTable(archived,'Orders');
+ }
+ return _erpTable(rows,type);
+};
+</script>
 </body></html>
