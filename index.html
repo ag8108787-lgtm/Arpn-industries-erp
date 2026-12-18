@@ -185,7 +185,7 @@ const _erpFieldDefs=fieldDefs;
 fieldDefs=function(t){let d=_erpFieldDefs(t);if(t==='Orders')d=d.map(x=>x[0]==='status'?[...x.slice(0,3),[...x[3],'Completed']]:x);return d};
 table=function(rows,type){
  if(type==='Inventory'){
-  let finished=stockSummary(),raw={};
+  let finished=window.stockSummary(),raw={};
   records.Purchases.forEach(r=>{let k=r.name||'Unspecified';raw[k]=(raw[k]||0)+Number(r.qty||0)});
   let body=Object.entries(raw).map(([k,v])=>'<tr><td>'+esc(k)+'</td><td>Purchased</td><td>'+v+'</td><td>As entered</td><td>—</td></tr>').join('');
   body+=products.map(p=>'<tr><td>'+esc(p)+'</td><td>Finished goods</td><td>'+finished[p].toFixed(2)+'</td><td>kg</td><td>Production − invoiced sales</td></tr>').join('');
@@ -200,6 +200,19 @@ table=function(rows,type){
 </script>
 
 <script>
+/* Expose stock calculation explicitly for all page scripts. */
+window.stockSummary = function(){
+ const out=Object.fromEntries(products.map(p=>[p,0]));
+ records.Production.forEach(r=>{
+  if(r.sizeQty){products.forEach(p=>out[p]+=Number(r.sizeQty[p]||0));}
+  else if(r.product)out[r.product]+=Number(r.qty||0)*kgPerUnit(r.product);
+ });
+ records.Sales.forEach(r=>{
+  const items=r.items||(r.product?[{product:r.product,qty:r.qty}]:[]);
+  items.forEach(i=>{if(out[i.product]!==undefined)out[i.product]-=Number(i.qty||0)*kgPerUnit(i.product);});
+ });
+ return out;
+};
 /* Inventory-specific fallback with visible error reporting for mobile troubleshooting. */
 function showInventory(){
  page='Inventory';
