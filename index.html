@@ -140,7 +140,7 @@ function table(rows,type){
   let cells=cols.map(c=>'<td>'+(c==='total'||c==='amount'||c==='cost'?money(r[c]):esc(r[c]??'—'))+'</td>').join('');
   if(type==='Production')cells+='<td>'+products.map(p=>esc(p.replace('Puja Ghee ','')+': '+Number(r.sizeQty?.[p]||0)+'kg')).join('<br>')+'</td>';
   else if(details)cells+='<td>'+details+'</td>';
-  return '<tr><td class="action-cell"><button type="button" class="btn light erp-edit" onclick="window.openForm('+JSON.stringify(type)+','+JSON.stringify(String(r.id))+')">Edit</button> <button type="button" class="btn light erp-delete" onclick="window.deleteRecord('+JSON.stringify(type)+','+JSON.stringify(String(r.id))+')">Delete</button></td>'+cells+'</tr>';
+  return '<tr><td class="action-cell"><button type="button" class="btn light erp-edit" onclick="window.openForm(&quot;'+esc(type)+'&quot;,&quot;'+esc(r.id)+'&quot;)">Edit</button> <button type="button" class="btn light erp-delete" onclick="window.deleteRecord(&quot;'+esc(type)+'&quot;,&quot;'+esc(r.id)+'&quot;)">Delete</button></td>'+cells+'</tr>';
  }).join('');
  let heads='<th class="action-cell">ACTIONS</th>'+cols.map(c=>'<th>'+c.toUpperCase()+'</th>').join('')+(type==='Production'?'<th>OUTPUT BY SIZE</th>':(type==='Orders'||type==='Sales'?'<th>ITEMS</th>':''));
  return '<table><thead><tr>'+heads+'</tr></thead><tbody>'+body+'</tbody></table>';
