@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arpn Industries ERP</title>
+<style>
+:root{--navy:#172b4d;--gold:#c9a45c;--bg:#f4f6fa;--ink:#172033;--muted:#697586;--line:#e5e9f0;--green:#16845b;--red:#c04444}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,Arial;color:var(--ink);background:var(--bg)}
+header{height:64px;background:var(--navy);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:5}
+.brand{display:flex;gap:11px;align-items:center;font-weight:800;letter-spacing:.08em}.logo{width:36px;height:36px;border-radius:10px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:20px}
+header small{display:block;color:#d7c49d;font-size:10px;letter-spacing:.13em}.user{font-size:12px;color:#e6ebf3}
+.layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 64px)}aside{background:white;border-right:1px solid var(--line);padding:18px 12px}
+.navlabel{font-size:10px;color:#9aa3b2;font-weight:700;letter-spacing:.13em;padding:10px 12px}
+nav button{width:100%;border:0;background:transparent;text-align:left;padding:11px 12px;margin:2px 0;border-radius:9px;color:#4b5668;cursor:pointer;font:inherit}
+nav button.active,nav button:hover{background:#eef2f8;color:var(--navy);font-weight:700}
+main{padding:26px;max-width:1400px;width:100%;margin:auto}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+h1{font-size:24px;margin:0 0 4px}.sub{color:var(--muted);font-size:13px}
+.btn{border:0;border-radius:8px;padding:10px 14px;background:var(--navy);color:white;font-weight:650;cursor:pointer}.btn.gold{background:var(--gold);color:#172b4d}.btn.light{background:#eef2f8;color:var(--navy)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}.card,.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:17px}
+.klabel{color:var(--muted);font-size:12px}.kvalue{font-size:24px;font-weight:750;margin-top:7px}.kfoot{font-size:11px;color:#9aa3b2;margin-top:3px}
+.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}.panel h3{font-size:15px;margin:0 0 14px}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.quick button{background:#f6f8fb;border:1px solid var(--line);border-radius:9px;padding:13px 8px;text-align:left;cursor:pointer;color:var(--navy);font-weight:650}.quick span{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:11px;font-weight:650}.empty{text-align:center;color:#98a1af;padding:28px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.toolbar input{flex:1;min-width:180px}
+input,select{width:100%;padding:10px;border:1px solid #dce2eb;border-radius:8px;background:white;color:var(--ink);font:inherit}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;font-size:12px;color:#586477;margin-bottom:5px}
+.modal{position:fixed;inset:0;background:#10182888;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modal.show{display:flex}.dialog{background:white;border-radius:15px;width:min(620px,100%);max-height:90vh;overflow:auto;padding:22px}.dialoghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.dialoghead h2{font-size:18px;margin:0}.close{border:0;background:#f1f3f7;border-radius:8px;padding:7px 10px;cursor:pointer}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.hint{background:#fff8e9;border:1px solid #f0dfb7;color:#715b2c;padding:11px;border-radius:9px;font-size:12px;margin-top:14px}
+.status{font-size:11px;padding:5px 9px;border-radius:20px;background:#eef2f8;color:#43516a}.status.ok{background:#eaf6f0;color:var(--green)}.auth{max-width:420px;margin:8vh auto;background:white;padding:26px;border-radius:16px;border:1px solid var(--line)}.auth h1{margin-bottom:6px}.auth .field{margin:14px 0}.hidden{display:none!important}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{padding:8px;border-right:0;border-bottom:1px solid var(--line);overflow:auto}nav{display:flex;min-width:max-content}nav button{width:auto;padding:9px 12px}.navlabel{display:none}main{padding:18px}.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+@media(max-width:480px){header{padding:0 14px}.user{display:none}.topline{align-items:flex-start;flex-direction:column}.cards{gap:9px}.card{padding:13px}.kvalue{font-size:20px}.quick{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr}main{padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">A</div><div>ARPN INDUSTRIES<small>PUJA GHEE MANAGEMENT ERP</small></div></div><div class="user" id="userLabel">Cloud ERP · Single user</div></header>
+<section id="auth" class="auth">
+<h1>Sign in</h1><div class="sub">Arpn Industries ERP</div>
+<div class="field"><label>Email</label><input id="email" type="email" autocomplete="username" placeholder="Administrator email"></div>
+<div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password"></div>
+<button class="btn" style="width:100%" id="loginBtn">Sign in</button>
+<div class="hint" id="authMessage">Cloud connection is not configured yet. Follow SETUP.md to connect your private database.</div>
+</section>
+<div id="app" class="hidden">
+<div class="layout"><aside><div class="navlabel">WORKSPACE</div><nav id="nav">
+<button class="active" data-page="Dashboard">▦ &nbsp; Dashboard</button><button data-page="Orders">🛒 &nbsp; Orders</button><button data-page="Sales">▤ &nbsp; Sales</button><button data-page="Purchases">📥 &nbsp; Purchases</button><button data-page="Expenses">₹ &nbsp; Expenses</button><button data-page="Inventory">▣ &nbsp; Inventory</button><button data-page="Production">⚙ &nbsp; Production</button><button data-page="Reports">▥ &nbsp; Reports</button><button data-page="Settings">⚙ &nbsp; Settings</button>
+</nav></aside><main id="main"></main></div>
+</div>
+<div class="modal" id="modal"><div class="dialog"><div class="dialoghead"><h2 id="modalTitle">Add record</h2><button class="close" onclick="closeModal()">✕</button></div><form id="recordForm"><div class="formgrid" id="formFields"></div><div class="hint" id="gstHint">GST is calculated as a draft estimate. Confirm your GSTIN, HSN and applicable tax rate with your accountant before issuing invoices.</div><div class="actions"><button type="button" class="btn light" onclick="closeModal()">Cancel</button><button class="btn" type="submit">Save record</button></div></form></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* Add your Supabase project URL and anon/publishable key here after following SETUP.md. Never put a service_role key in this file. */
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY";
+const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
+let sb = configured ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
+const modules=['Orders','Sales','Purchases','Expenses','Inventory','Production'];
+let records=Object.fromEntries(modules.map(m=>[m,[]])), page='Dashboard', formType='';
+const products=['Puja Ghee 100 g','Puja Ghee 250 g','Puja Ghee 500 g','Puja Ghee 1 kg'];
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function msg(t){document.getElementById('authMessage').textContent=t}
+async function login(){if(!sb){msg('Cloud is not configured. Complete SETUP.md first, then add your Supabase URL and public anon/publishable key.');return}
+ const {data,error}=await sb.auth.signInWithPassword({email:email.value,password:password.value});if(error){msg(error.message);return}document.getElementById('auth').classList.add('hidden');document.getElementById('app').classList.remove('hidden');await loadAll();}
+document.getElementById('loginBtn').onclick=login;
+async function loadAll(){for(const m of modules){const {data,error}=await sb.from('erp_records').select('*').eq('module',m).order('created_at',{ascending:false});if(error){alert('Could not load '+m+': '+error.message);continue}records[m]=(data||[]).map(x=>({...x.payload,id:x.id,created_at:x.created_at}));}render()}
+async function addRecord(module,payload){const {error}=await sb.from('erp_records').insert({module,payload});if(error)throw error;await loadAll()}
+function sum(m){return records[m].reduce((a,r)=>a+Number(r.total||r.amount||0),0)}
+function render(){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const m=document.getElementById('main');
+if(page==='Dashboard'){m.innerHTML=`<div class="topline"><div><h1>Business Overview</h1><div class="sub">Your puja-ghee business at a glance</div></div><span class="status ok">Cloud connected</span></div><div class="cards">${[['Sales recorded',money(sum('Sales'))],['Orders',records.Orders.length],['Purchases',money(sum('Purchases'))],['Expenses',money(sum('Expenses'))]].map(x=>`<div class="card"><div class="klabel">${x[0]}</div><div class="kvalue">${x[1]}</div><div class="kfoot">Cloud-saved records</div></div>`).join('')}</div><div class="grid2"><div class="panel"><h3>Quick actions</h3><div class="quick">${modules.map(x=>`<button onclick="openForm('${x}')">＋ ${x}<span>Add a new ${x.toLowerCase()} record</span></button>`).join('')}</div></div><div class="panel"><h3>Recent activity</h3>${recent()}</div></div><div class="hint">Cloud data is saved to your Supabase project. Keep the project credentials private and retain periodic exports.</div>`;
+}else if(page==='Reports'){let s=sum('Sales'),p=sum('Purchases'),e=sum('Expenses');m.innerHTML=`<div class="topline"><div><h1>Reports</h1><div class="sub">Summary of cloud records</div></div><button class="btn light" onclick="exportCSV()">Export all CSV</button></div><div class="cards">${[['Sales',money(s)],['Purchases',money(p)],['Expenses',money(e)],['Sales less purchases & expenses',money(s-p-e)]].map(x=>`<div class="card"><div class="klabel">${x[0]}</div><div class="kvalue">${x[1]}</div></div>`).join('')}</div><div class="hint">This is a basic transaction summary, not a statutory P&amp;L or GST return. Opening balances, inventory valuation, returns, credit notes and ledger accounting need further implementation.</div>`;
+}else if(page==='Settings'){m.innerHTML=`<div class="topline"><div><h1>Settings</h1><div class="sub">Business configuration</div></div></div><div class="panel"><h3>Business profile</h3><p><b>Business:</b> Arpn Industries</p><p><b>Scope:</b> Puja ghee only</p><p><b>Users:</b> 1 administrator</p><p><b>GST:</b> Enabled — configure GSTIN, HSN and tax rates before invoicing.</p><p><b>Variants:</b> ${products.join(', ')}</p><button class="btn light" onclick="exportCSV()">Download all records CSV</button></div>`;
+}else{m.innerHTML=`<div class="topline"><div><h1>${page}</h1><div class="sub">Cloud-managed ${page.toLowerCase()} records</div></div><button class="btn gold" onclick="openForm('${page}')">＋ Add record</button></div><div class="panel"><div class="toolbar"><input id="search" placeholder="Search records..." oninput="filterRows()"><button class="btn light" onclick="exportCSV('${page}')">Export CSV</button></div><div id="tableWrap">${table(records[page],page)}</div></div>`}}
+function recent(){let all=modules.flatMap(t=>records[t].map(r=>({...r,_type:t}))).sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,5);return all.length?`<table><tbody>${all.map(r=>`<tr><td>${esc(r._type)}<br><small>${esc(r.party||r.name||'')}</small></td><td style="text-align:right">${money(r.total||r.amount)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No records yet</div>'}
+function table(rows,type){if(!rows.length)return '<div class="empty">No records yet. Add your first record.</div>';let cols=type==='Inventory'?['item','category','qty','unit']:type==='Production'?['date','batch','product','qty','cost']:['date','ref','party','name','total','status'];return `<table><thead><tr>${cols.map(c=>`<th>${c.toUpperCase()}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${c==='total'||c==='amount'||c==='cost'?money(r[c]):esc(r[c]??'—')}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
+function fieldDefs(t){return {Orders:[['date','Order date','date'],['party','Customer name','text'],['phone','Phone','tel'],['product','Product','select',products],['qty','Quantity','number'],['status','Status','select',['Pending','Confirmed','Dispatched','Delivered','Cancelled']]],
+Sales:[['date','Invoice date','date'],['ref','Invoice number','text'],['party','Customer name','text'],['product','Product','select',products],['qty','Quantity','number'],['rate','Rate per unit (₹)','number'],['gstRate','GST rate (%)','select',['0','5','12','18']],['supply','Supply type','select',['Intra-state (CGST + SGST)','Inter-state (IGST)']],['payment','Payment received (₹)','number']],
+Purchases:[['date','Purchase date','date'],['ref','Bill number','text'],['party','Supplier name','text'],['name','Material / item','text'],['qty','Quantity','number'],['rate','Rate per unit (₹)','number'],['gstRate','GST rate (%)','select',['0','5','12','18']]],
+Expenses:[['date','Expense date','date'],['name','Expense description','text'],['party','Paid to','text'],['amount','Amount (₹)','number'],['payment','Payment mode','select',['Cash','Bank','UPI']]],
+Inventory:[['item','Item name','text'],['category','Category','select',['Raw material','Packaging','Finished goods']],['qty','Quantity','number'],['unit','Unit','select',['kg','g','pieces','litres','tins']]],
+Production:[['date','Production date','date'],['batch','Batch number','text'],['product','Finished product','select',products],['qty','Output quantity','number'],['cost','Total batch cost (₹)','number'],['notes','Notes','text']]}[t]||[]}
+function openForm(t){formType=t;document.getElementById('modalTitle').textContent='Add '+t+' record';document.getElementById('gstHint').style.display=['Sales','Purchases'].includes(t)?'block':'none';document.getElementById('formFields').innerHTML=fieldDefs(t).map(([n,l,k,o])=>`<div class="field"><label>${l}</label>${k==='select'?`<select name="${n}">${o.map(x=>`<option>${esc(x)}</option>`).join('')}</select>`:`<input name="${n}" type="${k}" ${k==='number'?'min="0" step="0.01"':''} ${n==='date'?'value="'+new Date().toISOString().slice(0,10)+'"':''} required>`}</div>`).join('');document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+document.getElementById('recordForm').addEventListener('submit',async e=>{e.preventDefault();let r=Object.fromEntries(new FormData(e.target).entries());['qty','rate','amount','cost','gstRate','payment'].forEach(k=>{if(r[k]!==undefined)r[k]=Number(r[k])});if(['Sales','Purchases'].includes(formType)){let base=(r.qty||0)*(r.rate||0),tax=base*(r.gstRate||0)/100;r.subtotal=base;r.gst=tax;r.total=base+tax;r.cgst=r.supply?.startsWith('Intra')?tax/2:0;r.sgst=r.supply?.startsWith('Intra')?tax/2:0;r.igst=r.supply?.startsWith('Inter')?tax:0}else if(formType==='Expenses')r.total=r.amount;try{await addRecord(formType,r);closeModal()}catch(err){alert('Save failed: '+err.message)}});
+function filterRows(){let q=document.getElementById('search').value.toLowerCase();document.getElementById('tableWrap').innerHTML=table(records[page].filter(r=>JSON.stringify(r).toLowerCase().includes(q)),page)}
+function exportCSV(type){let rows=type?records[type]:modules.flatMap(k=>records[k].map(r=>({_module:k,...r})));if(!rows.length){alert('No records to export');return}let keys=[...new Set(rows.flatMap(r=>Object.keys(r)))];let csv=[keys.join(','),...rows.map(r=>keys.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='arpn-'+(type||'all-records').toLowerCase()+'.csv';a.click();URL.revokeObjectURL(a.href)}
+document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>{page=b.dataset.page;render()}));
+</script>
+</body></html>
