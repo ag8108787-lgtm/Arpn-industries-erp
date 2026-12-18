@@ -1,258 +1,50 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Arpn Industries ERP</title>
-<style>
-:root{--navy:#172b4d;--gold:#c9a45c;--bg:#f4f6fa;--ink:#172033;--muted:#697586;--line:#e5e9f0;--green:#16845b;--red:#c04444}
-*{box-sizing:border-box}body{margin:0;font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,Arial;color:var(--ink);background:var(--bg)}
-header{height:64px;background:var(--navy);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:5}
-.brand{display:flex;gap:11px;align-items:center;font-weight:800;letter-spacing:.08em}.logo{width:36px;height:36px;border-radius:10px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:20px}
-header small{display:block;color:#d7c49d;font-size:10px;letter-spacing:.13em}.user{font-size:12px;color:#e6ebf3}
-.layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 64px)}aside{background:white;border-right:1px solid var(--line);padding:18px 12px}
-.navlabel{font-size:10px;color:#9aa3b2;font-weight:700;letter-spacing:.13em;padding:10px 12px}
-nav button{width:100%;border:0;background:transparent;text-align:left;padding:11px 12px;margin:2px 0;border-radius:9px;color:#4b5668;cursor:pointer;font:inherit}
-nav button.active,nav button:hover{background:#eef2f8;color:var(--navy);font-weight:700}
-main{padding:26px;max-width:1400px;width:100%;margin:auto}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
-h1{font-size:24px;margin:0 0 4px}.sub{color:var(--muted);font-size:13px}
-.btn{border:0;border-radius:8px;padding:10px 14px;background:var(--navy);color:white;font-weight:650;cursor:pointer}.btn.gold{background:var(--gold);color:#172b4d}.btn.light{background:#eef2f8;color:var(--navy)}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}.card,.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:17px}
-.klabel{color:var(--muted);font-size:12px}.kvalue{font-size:24px;font-weight:750;margin-top:7px}.kfoot{font-size:11px;color:#9aa3b2;margin-top:3px}
-.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}.panel h3{font-size:15px;margin:0 0 14px}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.quick button{background:#f6f8fb;border:1px solid var(--line);border-radius:9px;padding:13px 8px;text-align:left;cursor:pointer;color:var(--navy);font-weight:650}.quick span{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:4px}
-.panel{overflow-x:auto}table{width:100%;min-width:650px;border-collapse:collapse;font-size:13px}.action-cell{position:sticky;left:0;background:#fff;z-index:2;min-width:112px}th.action-cell{z-index:3;background:#f8fafc}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:11px;font-weight:650}.empty{text-align:center;color:#98a1af;padding:28px}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.toolbar input{flex:1;min-width:180px}
-input,select{width:100%;padding:10px;border:1px solid #dce2eb;border-radius:8px;background:white;color:var(--ink);font:inherit}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;font-size:12px;color:#586477;margin-bottom:5px}
-.modal{position:fixed;inset:0;background:#10182888;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modal.show{display:flex}.dialog{background:white;border-radius:15px;width:min(620px,100%);max-height:90vh;overflow:auto;padding:22px}.dialoghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.dialoghead h2{font-size:18px;margin:0}.close{border:0;background:#f1f3f7;border-radius:8px;padding:7px 10px;cursor:pointer}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.hint{background:#fff8e9;border:1px solid #f0dfb7;color:#715b2c;padding:11px;border-radius:9px;font-size:12px;margin-top:14px}
-.status{font-size:11px;padding:5px 9px;border-radius:20px;background:#eef2f8;color:#43516a}.status.ok{background:#eaf6f0;color:var(--green)}.auth{max-width:420px;margin:8vh auto;background:white;padding:26px;border-radius:16px;border:1px solid var(--line)}.auth h1{margin-bottom:6px}.auth .field{margin:14px 0}.hidden{display:none!important}
-@media(max-width:850px){.layout{grid-template-columns:1fr}aside{padding:8px;border-right:0;border-bottom:1px solid var(--line);overflow:auto}nav{display:flex;min-width:max-content}nav button{width:auto;padding:9px 12px}.navlabel{display:none}main{padding:18px}.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
-@media(max-width:480px){header{padding:0 14px}.user{display:none}.topline{align-items:flex-start;flex-direction:column}.cards{gap:9px}.card{padding:13px}.kvalue{font-size:20px}.quick{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr}main{padding:14px}}
-</style>
-</head>
-<body>
-<header><div class="brand"><div class="logo">A</div><div>ARPN INDUSTRIES<small>PUJA GHEE MANAGEMENT ERP</small></div></div><div class="user" id="userLabel">Cloud ERP · Single user</div></header>
-<section id="auth" class="auth">
-<h1>Sign in</h1><div class="sub">Arpn Industries ERP</div>
-<div class="field"><label>Email</label><input id="email" type="email" autocomplete="username" placeholder="Administrator email"></div>
-<div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password"></div>
-<button class="btn" style="width:100%" id="loginBtn">Sign in</button>
-<div class="hint" id="authMessage">Cloud connection is not configured yet. Follow SETUP.md to connect your private database.</div>
-</section>
-<div id="app" class="hidden">
-<div class="layout"><aside><div class="navlabel">WORKSPACE</div><nav id="nav">
-<button class="active" data-page="Dashboard">▦ &nbsp; Dashboard</button><button data-page="Orders">🛒 &nbsp; Orders</button><button data-page="Sales">▤ &nbsp; Sales</button><button data-page="Purchases">📥 &nbsp; Purchases</button><button data-page="Expenses">₹ &nbsp; Expenses</button><button data-page="Inventory" onclick="showInventory()">▣ &nbsp; Inventory</button><button data-page="Production">⚙ &nbsp; Production</button><button data-page="Reports">▥ &nbsp; Reports</button><button data-page="Settings">⚙ &nbsp; Settings</button>
-</nav></aside><main id="main"></main></div>
-</div>
-<div class="modal" id="modal"><div class="dialog"><div class="dialoghead"><h2 id="modalTitle">Add record</h2><button class="close" onclick="closeModal()">✕</button></div><form id="recordForm"><button type="button" id="addOrderItemTop" class="btn light" style="display:block!important;width:100%;min-height:52px;margin:0 0 14px;border:2px solid #172b4d;background:#eef2f8;color:#172b4d;font-size:15px;font-weight:700;position:relative;z-index:20" onclick="window.addItemRow()">＋ Add another product</button><div class="formgrid" id="formFields"></div><div class="hint" id="gstHint">GST is calculated as a draft estimate. Confirm your GSTIN, HSN and applicable tax rate with your accountant before issuing invoices.</div><div class="actions"><button type="button" class="btn light" onclick="closeModal()">Cancel</button><button class="btn" type="submit">Save record</button></div></form></div></div>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101b32"><title>ARPN Industries ERP</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--navy:#101b32;--navy2:#192946;--gold:#d8b568;--bg:#f3f5f9;--ink:#182338;--muted:#788398;--line:#e7ebf1;--white:#fff;--green:#16845b;--red:#c34444}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}.auth{min-height:100dvh;display:grid;place-items:center;padding:22px;background:linear-gradient(145deg,#101b32,#263d61)}.authbox{background:white;width:min(420px,100%);padding:28px;border-radius:22px;box-shadow:0 20px 70px #0004}.brand{display:flex;align-items:center;gap:12px}.mark{width:46px;height:46px;border-radius:13px;background:var(--gold);display:grid;place-items:center;color:#182338;font-weight:900;font-size:22px}.brand strong{letter-spacing:.08em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em;margin-top:3px}.auth h1{font-size:24px;margin:26px 0 6px}.muted{color:var(--muted)}label{font-size:12px;font-weight:700;color:#667186;display:block;margin:12px 0 6px}input,select,textarea{width:100%;padding:12px 13px;border:1px solid #dce2eb;border-radius:10px;background:#fff;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:#b28c42;box-shadow:0 0 0 3px #d8b56833}.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:700;background:var(--navy);color:white}.btn.gold{background:var(--gold);color:#1b2638}.btn.light{background:#edf1f7;color:#24344f}.btn.danger{background:#fff0f0;color:var(--red)}.btn.full{width:100%;margin-top:18px}.shell{min-height:100dvh}.top{background:var(--navy);color:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}.top .brand small{color:#b7c2d4}.top .mark{width:38px;height:38px}.layout{display:grid;grid-template-columns:220px 1fr;max-width:1500px;margin:auto}.side{background:var(--navy2);min-height:calc(100dvh - 66px);padding:18px 12px;color:#dce5f3}.navbtn{display:flex;width:100%;text-align:left;border:0;background:transparent;color:#dce5f3;padding:12px;border-radius:10px;margin:3px 0;font-weight:600}.navbtn.active,.navbtn:hover{background:#ffffff1b;color:#fff}.main{padding:26px;min-width:0}.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}.heading h1{margin:0;font-size:25px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}.card,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:17px}.card small{color:var(--muted);font-weight:600}.card strong{display:block;font-size:24px;margin-top:8px}.panel{margin-top:16px;overflow:hidden}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.panel h3{margin:0 0 12px;font-size:16px}.toolbar{display:flex;gap:9px;flex-wrap:wrap}.toolbar input{max-width:320px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:13px;white-space:nowrap}th{font-size:10px;color:#778296;letter-spacing:.06em}td.actions{display:flex;gap:6px}.actions .btn{padding:8px 10px;font-size:12px}.empty{text-align:center;padding:32px;color:var(--muted)}.pill{border-radius:20px;padding:5px 9px;background:#eef2f7;font-size:11px;font-weight:700}.modalback{position:fixed;inset:0;background:#101b3280;display:grid;place-items:center;padding:16px;z-index:10}.modal{background:#fff;border-radius:18px;width:min(600px,100%);max-height:90dvh;overflow:auto;padding:20px}.modalhead{display:flex;justify-content:space-between;align-items:center}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.formgrid .wide{grid-column:1/-1}.notice{padding:10px 12px;border-radius:10px;background:#f4f6fa;color:#5c687b;font-size:12px;margin-top:12px}.mobilebar{display:none}.error{color:var(--red);font-size:13px;margin-top:10px}.success{color:var(--green);font-size:13px;margin-top:10px}
+@media(max-width:800px){.layout{display:block}.side{position:fixed;z-index:6;bottom:0;left:0;right:0;min-height:0;height:auto;padding:6px 5px calc(6px + env(safe-area-inset-bottom));display:flex;overflow-x:auto;background:var(--navy);border-top:1px solid #ffffff20}.navbtn{width:auto;min-width:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 10px;font-size:10px;margin:0;white-space:nowrap}.main{padding:19px 13px 100px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{padding:13px}.card strong{font-size:20px}.top{padding:11px 13px}.top .brand strong{font-size:12px}.top .brand small{font-size:8px}.heading h1{font-size:22px}.panel{padding:12px}.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}.modal{padding:16px}.heading .btn{padding:10px 12px}}
+</style></head><body>
+<section id="auth" class="auth"><div class="authbox"><div class="brand"><div class="mark">A</div><div><strong>ARPN INDUSTRIES</strong><small>BUSINESS MANAGEMENT ERP</small></div></div><h1 id="authTitle">Welcome back</h1><p class="muted" id="authSub">Sign in to your new business workspace.</p><form id="authForm"><label>Email address</label><input id="email" type="email" required autocomplete="email" placeholder="you@company.com"><label>Password</label><input id="password" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"><button class="btn gold full" id="authSubmit">Sign in</button></form><div id="authMsg"></div><p style="font-size:13px;text-align:center;margin-top:18px"><span id="toggleText">New to ARPN ERP?</span> <a href="#" id="toggleAuth">Create account</a></p><div class="notice">This is a new, empty ERP database. Your old ERP records are not copied here.</div></div></section>
+<div id="app" class="shell hidden"><header class="top"><div class="brand"><div class="mark">A</div><div><strong>ARPN INDUSTRIES</strong><small>PUJA GHEE BUSINESS ERP</small></div></div><button class="btn light" id="logout">Sign out</button></header><div class="layout"><aside class="side" id="nav"></aside><main class="main"><div class="heading"><div><h1 id="pageTitle">Dashboard</h1><div class="muted" id="pageSub">Business overview</div></div><button class="btn gold" id="addBtn">＋ Add record</button></div><div id="content"></div></main></div></div>
+<div id="modalBack" class="modalback hidden"><section class="modal"><div class="modalhead"><h2 id="modalTitle">Add record</h2><button class="btn light" id="closeModal">✕</button></div><form id="recordForm"><div class="formgrid" id="fields"></div><div class="toolbar" style="justify-content:flex-end;margin-top:18px"><button type="button" class="btn light" id="cancel">Cancel</button><button class="btn gold" id="saveBtn">Save record</button></div><div id="formMsg"></div></form></section></div>
 <script>
-/* Add your Supabase project URL and anon/publishable key here after following SETUP.md. Never put a service_role key in this file. */
-const SUPABASE_URL = "https://yerrmfbharprktbjuljk.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_n4LstxXIVzYydAqe8gd4lA_1wjledw_";
-const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
-let sb = configured ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
-const modules=['Orders','Sales','Purchases','Expenses','Inventory','Production'];
-let records=Object.fromEntries(modules.map(m=>[m,[]])), page='Dashboard', formType='';
-const products=['Puja Ghee 100 g','Puja Ghee 250 g','Puja Ghee 500 g','Puja Ghee 1 kg'];
+const SUPABASE_URL='https://xxcrojbdtkqyjkcwbkox.supabase.co';
+const SUPABASE_KEY='sb_publishable_OKQ0HQShSUC95tiT2_TV5Q_uyPE_mwz';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const modules=[['dashboard','▦','Dashboard'],['orders','▣','Orders'],['sales','₹','Sales'],['purchases','🛒','Purchases'],['expenses','↘','Expenses'],['production','⚙','Production'],['inventory','▤','Inventory'],['customers','♙','Customers'],['suppliers','♧','Suppliers'],['products','□','Products']];
+const configs={
+orders:{title:'Orders',sub:'Customer orders and delivery status',fields:[['party','Customer name','text',1],['phone','Phone','tel'],['ref','Order reference','text'],['total','Order value (₹)','number'],['status','Status','select',['Pending','Confirmed','Dispatched','Completed','Cancelled']],['notes','Notes','textarea']]},
+sales:{title:'Sales',sub:'Invoices, GST and customer receipts',fields:[['party','Customer name','text',1],['invoice','Invoice number','text'],['qty','Quantity','number'],['rate','Rate (₹)','number'],['gst','GST %','number'],['total','Total amount (₹)','number'],['payment','Payment status','select',['Unpaid','Partial','Paid']],['notes','Notes','textarea']]},
+purchases:{title:'Purchases',sub:'Supplier purchases and raw materials',fields:[['party','Supplier name','text',1],['item','Material name','text'],['qty','Quantity','number'],['unit','Unit','text'],['rate','Rate (₹)','number'],['total','Total amount (₹)','number'],['payment','Payment status','select',['Unpaid','Partial','Paid']],['notes','Notes','textarea']]},
+expenses:{title:'Expenses',sub:'Record business operating expenses',fields:[['category','Expense category','select',['Salary','Transport','Electricity','Rent','Repairs','Office','Other'],1],['description','Description','text'],['amount','Amount (₹)','number',1],['paidBy','Paid through','select',['Cash','UPI','Bank']],['notes','Notes','textarea']]},
+production:{title:'Production',sub:'Batch and finished goods output',fields:[['batch','Batch number','text',1],['product','Product','text',1],['qty','Quantity produced','number',1],['unit','Unit','select',['kg','g','litre','pieces']],['cost','Production cost (₹)','number'],['notes','Notes','textarea']]},
+customers:{title:'Customers',sub:'Customer contact directory',fields:[['name','Customer name','text',1],['phone','Phone','tel'],['address','Address','textarea'],['gstin','GSTIN','text']]},
+suppliers:{title:'Suppliers',sub:'Supplier contact directory',fields:[['name','Supplier name','text',1],['phone','Phone','tel'],['address','Address','textarea'],['gstin','GSTIN','text']]},
+products:{title:'Products',sub:'Manage products and pack sizes',fields:[['name','Product name','text',1],['size','Pack size','text'],['sku','SKU / code','text'],['price','Selling price (₹)','number'],['unit','Unit','text']]},
+stock_adjustments:{title:'Stock adjustments',sub:'Adjustments, wastage and opening stock',fields:[['item','Item name','text',1],['adjustment','Adjustment type','select',['Opening stock','Damage','Wastage','Correction']],['qty','Quantity','number',1],['unit','Unit','text'],['notes','Notes','textarea']]}
+};
+let current='dashboard',rows=[],editing=null,signup=false;
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function msg(t){document.getElementById('authMessage').textContent=t}
-async function login(){if(!sb){msg('Cloud is not configured. Complete SETUP.md first, then add your Supabase URL and public anon/publishable key.');return}
- const {data,error}=await sb.auth.signInWithPassword({email:email.value,password:password.value});if(error){msg(error.message);return}document.getElementById('auth').classList.add('hidden');document.getElementById('app').classList.remove('hidden');await loadAll();}
-document.getElementById('loginBtn').onclick=login;
-async function loadAll(){for(const m of modules){const {data,error}=await sb.from('erp_records').select('*').eq('module',m).order('created_at',{ascending:false});if(error){alert('Could not load '+m+': '+error.message);continue}records[m]=(data||[]).map(x=>({...x.payload,id:x.id,created_at:x.created_at}));}render()}
-async function currentUserId(){const {data,error}=await sb.auth.getUser();if(error)throw error;if(!data?.user?.id)throw new Error('Your session has expired. Please sign in again.');return data.user.id}
-async function addRecord(module,payload){const owner_id=await currentUserId();const {error}=await sb.from('erp_records').insert({module,payload,owner_id});if(error)throw error;await loadAll()}
-function sum(m){return records[m].reduce((a,r)=>a+Number(r.total||r.amount||0),0)}
-function render(){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const m=document.getElementById('main');
-if(page==='Dashboard'){m.innerHTML=`<div class="topline"><div><h1>Business Overview</h1><div class="sub">Your puja-ghee business at a glance</div></div><span class="status ok">Cloud connected</span></div><div class="cards">${[['Sales recorded',money(sum('Sales'))],['Orders',records.Orders.length],['Purchases',money(sum('Purchases'))],['Expenses',money(sum('Expenses'))]].map(x=>`<div class="card"><div class="klabel">${x[0]}</div><div class="kvalue">${x[1]}</div><div class="kfoot">Cloud-saved records</div></div>`).join('')}</div><div class="grid2"><div class="panel"><h3>Quick actions</h3><div class="quick">${modules.map(x=>`<button onclick="openForm('${x}')">＋ ${x}<span>Add a new ${x.toLowerCase()} record</span></button>`).join('')}</div></div><div class="panel"><h3>Recent activity</h3>${recent()}</div></div><div class="hint">Cloud data is saved to your Supabase project. Keep the project credentials private and retain periodic exports.</div>`;
-}else if(page==='Reports'){let s=sum('Sales'),p=sum('Purchases'),e=sum('Expenses');m.innerHTML=`<div class="topline"><div><h1>Reports</h1><div class="sub">Summary of cloud records</div></div><button class="btn light" onclick="exportCSV()">Export all CSV</button></div><div class="cards">${[['Sales',money(s)],['Purchases',money(p)],['Expenses',money(e)],['Sales less purchases & expenses',money(s-p-e)]].map(x=>`<div class="card"><div class="klabel">${x[0]}</div><div class="kvalue">${x[1]}</div></div>`).join('')}</div><div class="hint">This is a basic transaction summary, not a statutory P&amp;L or GST return. Opening balances, inventory valuation, returns, credit notes and ledger accounting need further implementation.</div>`;
-}else if(page==='Settings'){m.innerHTML=`<div class="topline"><div><h1>Settings</h1><div class="sub">Business configuration</div></div></div><div class="panel"><h3>Business profile</h3><p><b>Business:</b> Arpn Industries</p><p><b>Scope:</b> Puja ghee only</p><p><b>Users:</b> 1 administrator</p><p><b>GST:</b> Enabled — configure GSTIN, HSN and tax rates before invoicing.</p><p><b>Variants:</b> ${products.join(', ')}</p><button class="btn light" onclick="exportCSV()">Download all records CSV</button></div>`;
-}else{m.innerHTML=`<div class="topline"><div><h1>${page}</h1><div class="sub">Cloud-managed ${page.toLowerCase()} records</div></div><button class="btn gold" onclick="openForm('${page}')">＋ Add record</button></div><div class="panel"><div class="toolbar"><input id="search" placeholder="Search records..." oninput="filterRows()"><button class="btn light" onclick="exportCSV('${page}')">Export CSV</button></div><div id="tableWrap">${table(records[page],page)}</div></div>`}}
-function recent(){let all=modules.flatMap(t=>records[t].map(r=>({...r,_type:t}))).sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,5);return all.length?`<table><tbody>${all.map(r=>`<tr><td>${esc(r._type)}<br><small>${esc(r.party||r.name||'')}</small></td><td style="text-align:right">${money(r.total||r.amount)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No records yet</div>'}
-function table(rows,type){if(!rows.length)return '<div class="empty">No records yet. Add your first record.</div>';let cols=type==='Inventory'?['item','category','qty','unit']:type==='Production'?['date','batch','product','qty','cost']:['date','ref','party','name','total','status'];let heads='<th class="action-cell">ACTIONS</th>'+cols.map(c=>`<th>${c.toUpperCase()}</th>`).join('');return `<table><thead><tr>${heads}</tr></thead><tbody>${rows.map(r=>`<tr><td class="action-cell"><button class="btn light" onclick="openForm('${type}',${JSON.stringify(r.id)})">Edit</button> <button class="btn light" onclick="deleteRecord('${type}',${JSON.stringify(r.id)})">Delete</button></td>${cols.map(c=>`<td>${c==='total'||c==='amount'||c==='cost'?money(r[c]):esc(r[c]??'—')}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
-function fieldDefs(t){return {Orders:[['date','Order date','date'],['party','Customer name','text'],['phone','Phone','tel'],['product','Product','select',products],['qty','Quantity','number'],['status','Status','select',['Pending','Confirmed','Dispatched','Delivered','Cancelled']]],
-Sales:[['date','Invoice date','date'],['ref','Invoice number','text'],['party','Customer name','text'],['product','Product','select',products],['qty','Quantity','number'],['rate','Rate per unit (₹)','number'],['gstRate','GST rate (%)','select',['0','5','12','18']],['supply','Supply type','select',['Intra-state (CGST + SGST)','Inter-state (IGST)']],['payment','Payment received (₹)','number']],
-Purchases:[['date','Purchase date','date'],['ref','Bill number','text'],['party','Supplier name','text'],['name','Material / item','text'],['qty','Quantity','number'],['rate','Rate per unit (₹)','number'],['gstRate','GST rate (%)','select',['0','5','12','18']]],
-Expenses:[['date','Expense date','date'],['name','Expense description','text'],['party','Paid to','text'],['amount','Amount (₹)','number'],['payment','Payment mode','select',['Cash','Bank','UPI']]],
-Inventory:[['item','Item name','text'],['category','Category','select',['Raw material','Packaging','Finished goods']],['qty','Quantity','number'],['unit','Unit','select',['kg','g','pieces','litres','tins']]],
-Production:[['date','Production date','date'],['batch','Batch number','text'],['product','Finished product','select',products],['qty','Output quantity','number'],['cost','Total batch cost (₹)','number'],['notes','Notes','text']]}[t]||[]}
-function openForm(t){formType=t;document.getElementById('modalTitle').textContent='Add '+t+' record';document.getElementById('gstHint').style.display=['Sales','Purchases'].includes(t)?'block':'none';document.getElementById('formFields').innerHTML=fieldDefs(t).map(([n,l,k,o])=>`<div class="field"><label>${l}</label>${k==='select'?`<select name="${n}">${o.map(x=>`<option>${esc(x)}</option>`).join('')}</select>`:`<input name="${n}" type="${k}" ${k==='number'?'min="0" step="0.01"':''} ${n==='date'?'value="'+new Date().toISOString().slice(0,10)+'"':''} required>`}</div>`).join('');document.getElementById('modal').classList.add('show')}
-function closeModal(){document.getElementById('modal').classList.remove('show')}
-document.getElementById('recordForm').addEventListener('submit',async e=>{e.preventDefault();let r=Object.fromEntries(new FormData(e.target).entries());['qty','rate','amount','cost','gstRate','payment'].forEach(k=>{if(r[k]!==undefined)r[k]=Number(r[k])});if(['Sales','Purchases'].includes(formType)){let base=(r.qty||0)*(r.rate||0),tax=base*(r.gstRate||0)/100;r.subtotal=base;r.gst=tax;r.total=base+tax;r.cgst=r.supply?.startsWith('Intra')?tax/2:0;r.sgst=r.supply?.startsWith('Intra')?tax/2:0;r.igst=r.supply?.startsWith('Inter')?tax:0}else if(formType==='Expenses')r.total=r.amount;try{await addRecord(formType,r);closeModal()}catch(err){alert('Save failed: '+err.message)}});
-function filterRows(){let q=document.getElementById('search').value.toLowerCase();document.getElementById('tableWrap').innerHTML=table(records[page].filter(r=>JSON.stringify(r).toLowerCase().includes(q)),page)}
-function exportCSV(type){let rows=type?records[type]:modules.flatMap(k=>records[k].map(r=>({_module:k,...r})));if(!rows.length){alert('No records to export');return}let keys=[...new Set(rows.flatMap(r=>Object.keys(r)))];let csv=[keys.join(','),...rows.map(r=>keys.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='arpn-'+(type||'all-records').toLowerCase()+'.csv';a.click();URL.revokeObjectURL(a.href)}
-document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>{page=b.dataset.page;render()}));
-</script>
-
-<script>
-/* Arpn ERP upgrade: multi-item orders/invoices, size-wise production, record editing/deletion, calculated stock. */
-let editRecordId=null;
-const sizeOptions=products;
-function itemRows(items=[]){
- const src=items.length?items:[{product:products[0],qty:1}];
- return '<div class="field" style="grid-column:1/-1;display:block!important;visibility:visible!important;min-width:0"><label style="display:block;margin-bottom:8px">Products and quantities</label><div id="erpItems" style="display:block;width:100%">'+src.map(x=>itemRow(x)).join('')+'</div><button type="button" class="btn light" style="display:block!important;width:100%;min-height:48px;margin-top:10px;border:2px solid #172b4d;color:#172b4d;background:#eef2f8;font-weight:700" onclick="window.addItemRow()">＋ Add another product</button></div>';
-}
-function itemRow(x={}){return '<div class="erp-item" style="display:grid;grid-template-columns:1fr 110px 38px;gap:7px;margin:7px 0"><select name="itemProduct">'+products.map(p=>'<option '+(p===x.product?'selected':'')+'>'+esc(p)+'</option>').join('')+'</select><input name="itemQty" type="number" min="0.01" step="0.01" required placeholder="Qty" value="'+esc(x.qty??1)+'"><button type="button" class="btn light" onclick="this.parentElement.remove()">✕</button></div>'}
-window.addItemRow=function(){try{const host=document.getElementById('erpItems');if(!host){alert('Product list is not ready.');return false;}const row=itemRow();host.insertAdjacentHTML('beforeend',row);return true;}catch(err){alert('Could not add product: '+err.message);return false;}};
-document.addEventListener('click',function(e){const button=e.target.closest('[onclick="window.addItemRow()"]');if(!button)return;e.preventDefault();e.stopPropagation();addItemRow();});
-function openForm(t,id=null){
- formType=t;editRecordId=id;
- const old=id?records[t].find(x=>String(x.id)===String(id)):null;
- document.getElementById('modalTitle').textContent=(old?'Edit ':'Add ')+t+' record';document.getElementById('addOrderItemTop').style.display=(t==='Orders'||t==='Sales')?'block':'none';
- document.getElementById('gstHint').style.display=['Sales','Purchases'].includes(t)?'block':'none';
- let defs=fieldDefs(t);
- if(t==='Orders'||t==='Sales'){
-   let base=defs.filter(d=>!['product','qty'].includes(d[0]));
-   let html=base.map(([n,l,k,o])=>'<div class="field"><label>'+l+'</label>'+(k==='select'?'<select name="'+n+'">'+o.map(v=>'<option '+(old&&String(old[n])===String(v)?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select>':'<input name="'+n+'" type="'+k+'" '+(k==='number'?'min="0" step="0.01"':'')+' value="'+esc(old?.[n]??(n==='date'?new Date().toISOString().slice(0,10):''))+'" '+(['date','party'].includes(n)?'required':'')+'></div>').join('');
-   html+=itemRows(old?.items|| (old?.product?[{product:old.product,qty:old.qty}]:[]));
-   document.getElementById('formFields').innerHTML=html;
- }else if(t==='Production'){
-   let base=defs.filter(d=>!['product','qty'].includes(d[0]));
-   let html=base.map(([n,l,k])=>'<div class="field"><label>'+l+'</label><input name="'+n+'" type="'+k+'" value="'+esc(old?.[n]??(n==='date'?new Date().toISOString().slice(0,10):''))+'"></div>').join('');
-   html+='<div class="field" style="grid-column:1/-1"><label>Production output (kg) — enter each size produced</label></div>';
-   products.forEach((p,i)=>{let key='size_'+i;html+='<div class="field"><label>'+p+' (kg)</label><input name="'+key+'" type="number" min="0" step="0.01" value="'+esc(old?.sizeQty?.[p]??0)+'"></div>'});
-   document.getElementById('formFields').innerHTML=html;
- }else{
-   document.getElementById('formFields').innerHTML=defs.map(([n,l,k,o])=>'<div class="field"><label>'+l+'</label>'+(k==='select'?'<select name="'+n+'">'+o.map(v=>'<option '+(old&&String(old[n])===String(v)?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select>':'<input name="'+n+'" type="'+k+'" '+(k==='number'?'min="0" step="0.01"':'')+' value="'+esc(old?.[n]??(n==='date'?new Date().toISOString().slice(0,10):''))+'"></div>').join('');
- }
- document.getElementById('modal').classList.add('show');
-}
-function kgPerUnit(p){let m=String(p||'').match(/(\d+)\s*(g|kg)/i);if(!m)return 0;return m[2].toLowerCase()==='kg'?Number(m[1]):Number(m[1])/1000}
-function stockSummary(){
- let out=Object.fromEntries(products.map(p=>[p,0]));
- records.Production.forEach(r=>{if(r.sizeQty){products.forEach(p=>out[p]+=Number(r.sizeQty[p]||0))}else if(r.product)out[r.product]+=Number(r.qty||0)*kgPerUnit(r.product)});
- records.Sales.forEach(r=>{let its=r.items|| (r.product?[{product:r.product,qty:r.qty}]:[]);its.forEach(i=>{if(out[i.product]!==undefined)out[i.product]-=Number(i.qty||0)*kgPerUnit(i.product)})});
- return out;
-}
-function table(rows,type){
- if(!rows.length)return '<div class="empty">No records yet. Add your first record.</div>';
- if(type==='Inventory'){
-  let finished=stockSummary();
-  let raw={};records.Purchases.forEach(r=>{let k=r.name||'Unspecified';raw[k]=(raw[k]||0)+Number(r.qty||0)});
-  let body=Object.entries(raw).map(([k,v])=>'<tr><td>'+esc(k)+'</td><td>Purchased</td><td>'+v+'</td><td>As entered</td><td>—</td></tr>').join('');
-  body+=products.map(p=>'<tr><td>'+esc(p)+'</td><td>Finished goods</td><td>'+finished[p].toFixed(2)+'</td><td>kg</td><td>Production − invoiced sales</td></tr>').join('');
-  return '<table><thead><tr><th>ITEM</th><th>CATEGORY</th><th>AVAILABLE</th><th>UNIT</th><th>CALCULATION</th></tr></thead><tbody>'+body+'</tbody></table><div class="hint">Finished-goods stock is calculated in kg. Raw-material stock currently reflects purchases only; production consumption will be automated after the exact recipe is confirmed.</div>';
- }
- let cols=type==='Production'?['date','batch','cost']:['date','ref','party','total','status'];
- let body=rows.map(r=>{
-  let details=type==='Orders'||type==='Sales'?(r.items|| (r.product?[{product:r.product,qty:r.qty}]:[])).map(i=>esc(i.product)+' × '+esc(i.qty)).join('<br>'):'';
-  let cells=cols.map(c=>'<td>'+(c==='total'||c==='amount'||c==='cost'?money(r[c]):esc(r[c]??'—'))+'</td>').join('');
-  if(type==='Production')cells+='<td>'+products.map(p=>esc(p.replace('Puja Ghee ','')+': '+Number(r.sizeQty?.[p]||0)+'kg')).join('<br>')+'</td>';
-  else if(details)cells+='<td>'+details+'</td>';
-  return '<tr><td class="action-cell"><button type="button" class="btn light erp-edit" data-record-type="'+esc(type)+'" data-record-id="'+esc(r.id)+'">Edit</button> <button type="button" class="btn light erp-delete" data-record-type="'+esc(type)+'" data-record-id="'+esc(r.id)+'">Delete</button></td>'+cells+'</tr>';
- }).join('');
- let heads='<th class="action-cell">ACTIONS</th>'+cols.map(c=>'<th>'+c.toUpperCase()+'</th>').join('')+(type==='Production'?'<th>OUTPUT BY SIZE</th>':(type==='Orders'||type==='Sales'?'<th>ITEMS</th>':''));
- return '<table><thead><tr>'+heads+'</tr></thead><tbody>'+body+'</tbody></table>';
-}
-async function deleteRecord(t,id){
- if(!sb){alert('Database connection is not available. Please sign in again.');return}
- if(!confirm('Delete this '+t+' record? This cannot be undone.'))return;
- try{
-  const {data,error}=await sb.from('erp_records').delete().eq('id',id).eq('module',t).select('id').maybeSingle();
-  if(error)throw error;
-  if(!data){alert('Nothing was deleted. The record may not exist, or Supabase Row Level Security is blocking DELETE for this signed-in user. Check the erp_records DELETE policy in Supabase.');return}
-  await loadAll();
- }catch(err){alert('Delete failed: '+(err?.message||String(err)))}
-}
-document.getElementById('recordForm').addEventListener('submit',async e=>{
- e.preventDefault();e.stopImmediatePropagation();
- let fd=new FormData(e.target),r=Object.fromEntries(fd.entries());
- ['qty','rate','amount','cost','gstRate','payment'].forEach(k=>{if(r[k]!==undefined)r[k]=Number(r[k])});
- if(formType==='Orders'||formType==='Sales'){
-  let ps=fd.getAll('itemProduct'),qs=fd.getAll('itemQty');
-  r.items=ps.map((p,i)=>({product:p,qty:Number(qs[i]||0)})).filter(x=>x.qty>0);
-  if(!r.items.length){alert('Add at least one product and quantity.');return}
-  delete r.product;delete r.qty;
-  if(formType==='Sales'){
-   let base=r.items.reduce((s,x)=>s+x.qty*Number(r.rate||0),0),tax=base*Number(r.gstRate||0)/100;
-   r.subtotal=base;r.gst=tax;r.total=base+tax;r.cgst=r.supply?.startsWith('Intra')?tax/2:0;r.sgst=r.cgst;r.igst=r.supply?.startsWith('Inter')?tax:0;
-  }
- }else if(formType==='Production'){
-  r.sizeQty={};products.forEach((p,i)=>r.sizeQty[p]=Number(fd.get('size_'+i)||0));
-  r.qty=Object.values(r.sizeQty).reduce((a,b)=>a+b,0);
-  if(r.qty<=0){alert('Enter production kg for at least one size.');return}
- }else if(formType==='Expenses')r.total=r.amount;
- try{
-  let result;
-  if(editRecordId){
-   const {data,error}=await sb.from('erp_records').update({payload:r}).eq('id',editRecordId).eq('module',formType).select('id').maybeSingle();
-   if(error)throw error;
-   if(!data)throw new Error('No record was updated. The record may not exist, or Supabase Row Level Security is blocking UPDATE for this signed-in user. Check the erp_records UPDATE policy in Supabase.');
-  }else{
-   const owner_id=await currentUserId();
-   const {error}=await sb.from('erp_records').insert({module:formType,payload:r,owner_id});
-   if(error)throw error;
-  }
-  editRecordId=null;closeModal();await loadAll();
- }catch(err){alert('Save failed: '+err.message)}
-},true);
-</script>
-<script>
-const _erpTable=table;
-const _erpFieldDefs=fieldDefs;
-fieldDefs=function(t){let d=_erpFieldDefs(t);if(t==='Orders')d=d.map(x=>x[0]==='status'?[...x.slice(0,3),[...x[3],'Completed']]:x);return d};
-table=function(rows,type){
- if(type==='Inventory'){
-  let finished=window.stockSummary(),raw={};
-  records.Purchases.forEach(r=>{let k=r.name||'Unspecified';raw[k]=(raw[k]||0)+Number(r.qty||0)});
-  let body=Object.entries(raw).map(([k,v])=>'<tr><td>'+esc(k)+'</td><td>Purchased</td><td>'+v+'</td><td>As entered</td><td>—</td></tr>').join('');
-  body+=products.map(p=>'<tr><td>'+esc(p)+'</td><td>Finished goods</td><td>'+finished[p].toFixed(2)+'</td><td>kg</td><td>Production − invoiced sales</td></tr>').join('');
-  return '<table><thead><tr><th>ITEM</th><th>CATEGORY</th><th>AVAILABLE</th><th>UNIT</th><th>CALCULATION</th></tr></thead><tbody>'+body+'</tbody></table><div class="hint">Finished stock is calculated in kg. Raw-material stock currently reflects purchases only; production consumption awaits the confirmed recipe.</div>';
- }
- if(type==='Orders'){
-  let active=rows.filter(r=>r.status!=='Completed'),archived=rows.filter(r=>r.status==='Completed');
-  return '<h3>Active orders</h3>'+_erpTable(active,'Orders')+'<h3 style="margin-top:22px">Completed orders archive</h3>'+_erpTable(archived,'Orders');
- }
- return _erpTable(rows,type);
-};
-</script>
-
-<script>
-/* Expose stock calculation explicitly for all page scripts. */
-window.stockSummary = function(){
- const out=Object.fromEntries(products.map(p=>[p,0]));
- records.Production.forEach(r=>{
-  if(r.sizeQty){products.forEach(p=>out[p]+=Number(r.sizeQty[p]||0));}
-  else if(r.product)out[r.product]+=Number(r.qty||0)*kgPerUnit(r.product);
- });
- records.Sales.forEach(r=>{
-  const items=r.items||(r.product?[{product:r.product,qty:r.qty}]:[]);
-  items.forEach(i=>{if(out[i.product]!==undefined)out[i.product]-=Number(i.qty||0)*kgPerUnit(i.product);});
- });
- return out;
-};
-/* Inventory-specific fallback with visible error reporting for mobile troubleshooting. */
-function showInventory(){
- page='Inventory';
- try{render();}
- catch(error){
-  document.getElementById('main').innerHTML='<div class="panel"><h2>Inventory could not load</h2><p>'+String(error?.message||error)+'</p><p>Please share this message.</p></div>';
- }
-}
-/* Reliable mobile/desktop navigation fallback: delegate clicks from the nav container. */
-document.getElementById('nav')?.addEventListener('click',function(event){
- const button=event.target.closest('button[data-page]');
- if(!button)return;
- event.preventDefault();
- page=button.dataset.page;
- render();
-},true);
-/* Explicitly expose record actions for mobile browsers and inline handlers. */
-window.openForm = openForm;
-window.deleteRecord = deleteRecord;
-/* Mobile-safe delegated handlers: table rows are rebuilt with innerHTML, so bind at document level. */
-document.addEventListener('click',function(event){
- const button=event.target.closest('button.erp-edit,button.erp-delete');
- if(!button)return;
- event.preventDefault();
- event.stopPropagation();
- const type=button.dataset.recordType, id=button.dataset.recordId;
- if(!type || !id){alert('Record details are missing. Please refresh and try again.');return;}
- if(button.classList.contains('erp-edit')) window.openForm(type,id);
- else window.deleteRecord(type,id);
-},true);
-/* Re-render after installing the upgraded table with Edit/Delete actions. */
-render();
-</script>
-</body></html>
+function showAuth(){ $('auth').classList.remove('hidden');$('app').classList.add('hidden');}
+function showApp(){ $('auth').classList.add('hidden');$('app').classList.remove('hidden');buildNav();load();}
+function buildNav(){ $('nav').innerHTML=modules.map(([id,ic,n])=>'<button class="navbtn '+(id===current?'active':'')+'" data-page="'+id+'"><span>'+ic+'</span>'+n+'</button>').join('');}
+$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(!b)return;current=b.dataset.page;buildNav();load();});
+$('toggleAuth').onclick=e=>{e.preventDefault();signup=!signup;$('authTitle').textContent=signup?'Create your account':'Welcome back';$('authSub').textContent=signup?'Create a login for the new ARPN ERP.':'Sign in to your business workspace.';$('authSubmit').textContent=signup?'Create account':'Sign in';$('toggleText').textContent=signup?'Already registered?':'New to ARPN ERP?';$('toggleAuth').textContent=signup?'Sign in':'Create account';$('authMsg').textContent='';};
+$('authForm').onsubmit=async e=>{e.preventDefault();const b=$('authSubmit');b.disabled=true;b.textContent='Please wait…';$('authMsg').textContent='';try{const email=$('email').value.trim(),password=$('password').value;const {data,error}=signup?await db.auth.signUp({email,password}):await db.auth.signInWithPassword({email,password});if(error)throw error;if(signup&&!data.session){$('authMsg').innerHTML='<div class="success">Account created. Check your email to confirm, then sign in.</div>';}else showApp();}catch(err){$('authMsg').innerHTML='<div class="error">'+esc(err.message)+'</div>';}finally{b.disabled=false;b.textContent=signup?'Create account':'Sign in';}};
+$('logout').onclick=async()=>{await db.auth.signOut();showAuth();};
+db.auth.onAuthStateChange((event,session)=>{if(session&&$('app').classList.contains('hidden'))showApp();});
+async function load(){const title=configs[current]?.title||'Dashboard';$('pageTitle').textContent=title;$('pageSub').textContent=configs[current]?.sub||'Your business at a glance';$('addBtn').classList.toggle('hidden',current==='dashboard'||current==='inventory');try{if(current==='dashboard'){const {data,error}=await db.from('erp_records').select('*').order('record_date',{ascending:false});if(error)throw error;rows=data||[];dashboard();return;}const module=current==='inventory'?'stock_adjustments':current;const {data,error}=await db.from('erp_records').select('*').eq('module',module).order('record_date',{ascending:false});if(error)throw error;rows=data||[];renderTable();}catch(err){$('content').innerHTML='<div class="panel error">Could not load records: '+esc(err.message)+'</div>';}}
+function dashboard(){const sum=m=>rows.filter(r=>r.module===m).reduce((a,r)=>a+Number(r.amount||0),0);const cards=[['Sales',money(sum('sales'))],['Purchases',money(sum('purchases'))],['Expenses',money(sum('expenses'))],['Open orders',rows.filter(r=>r.module==='orders'&&!['Completed','Cancelled'].includes(r.status)).length]];$('content').innerHTML='<div class="cards">'+cards.map(c=>'<div class="card"><small>'+c[0]+'</small><strong>'+c[1]+'</strong></div>').join('')+'</div><div class="panel"><h3>Recent activity</h3>'+tableHTML(rows.slice(0,8))+'</div>';}
+function tableHTML(list){if(!list.length)return '<div class="empty">No records yet. Use Add record to get started.</div>';return '<div class="tablewrap"><table><thead><tr><th>DATE</th><th>RECORD</th><th>AMOUNT</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody>'+list.map(r=>'<tr><td>'+esc(r.record_date)+'</td><td><b>'+esc(r.title)+'</b><br><span class="muted">'+esc(r.data.party||r.data.item||r.data.category||r.data.product||'')+'</span></td><td>'+money(r.amount)+'</td><td><span class="pill">'+esc(r.status)+'</span></td><td class="actions"><button class="btn light" data-edit="'+r.id+'">Edit</button><button class="btn danger" data-delete="'+r.id+'">Delete</button></td></tr>').join('')+'</tbody></table></div>';}
+function renderTable(){ $('content').innerHTML='<div class="panel"><div class="panelhead"><div class="muted">'+rows.length+' records</div><input id="search" placeholder="Search records…" style="max-width:250px"></div><div id="tableArea">'+tableHTML(rows)+'</div></div>'; }
+$('content').addEventListener('input',e=>{if(e.target.id==='search'){const q=e.target.value.toLowerCase();$('tableArea').innerHTML=tableHTML(rows.filter(r=>(r.title+' '+JSON.stringify(r.data)).toLowerCase().includes(q)));}});
+$('content').addEventListener('click',async e=>{const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');if(edit){const r=rows.find(x=>x.id===edit.dataset.edit);if(r)openModal(r);}if(del){const r=rows.find(x=>x.id===del.dataset.delete);if(!r||!confirm('Delete "'+r.title+'" permanently?'))return;del.disabled=true;try{const {error}=await db.from('erp_records').delete().eq('id',r.id);if(error)throw error;await load();}catch(err){alert('Delete failed: '+err.message);del.disabled=false;}}});
+$('addBtn').onclick=()=>openModal();$('closeModal').onclick=$('cancel').onclick=closeModal;
+function closeModal(){$('modalBack').classList.add('hidden');editing=null;}
+function openModal(r=null){editing=r;$('modalTitle').textContent=(r?'Edit ':'Add ')+(configs[current]?.title||'record');const c=configs[current];let f='<div class="wide"><label>Record date</label><input name="record_date" type="date" required value="'+esc(r?.record_date||new Date().toISOString().slice(0,10))+'"></div>';for(const [name,label,type,opts] of c.fields){let value=r?.data?.[name]??'';f+='<div class="'+(type==='textarea'?'wide':'')+'"><label>'+label+'</label>'+(type==='select'?'<select name="'+name+'">'+opts.map(o=>'<option '+(value===o?'selected':'')+'>'+esc(o)+'</option>').join('')+'</select>':type==='textarea'?'<textarea name="'+name+'" rows="2">'+esc(value)+'</textarea>':'<input name="'+name+'" type="'+(type==='number'?'number':type)+'" '+(type==='number'?'min="0" step="0.01"':'')+' value="'+esc(value)+'" '+(opts===1?'required':'')+'></div>');}$('fields').innerHTML=f;$('formMsg').textContent='';$('modalBack').classList.remove('hidden');}
+$('recordForm').onsubmit=async e=>{e.preventDefault();const b=$('saveBtn');b.disabled=true;b.textContent='Saving…';$('formMsg').textContent='';try{const fd=new FormData(e.target),data=Object.fromEntries(fd.entries()),record_date=data.record_date;delete data.record_date;const title=data.party||data.name||data.item||data.category||data.batch||data.product||data.description||'Business record';const amount=Number(data.total||data.amount||data.cost||0);const status=data.status||data.payment||data.adjustment||'Recorded';const {data:userData,error:userErr}=await db.auth.getUser();if(userErr)throw userErr;if(!userData.user)throw new Error('Your session expired. Please sign in again.');const payload={user_id:userData.user.id,module:current,record_date,title,amount,status,data,updated_at:new Date().toISOString()};const result=editing?await db.from('erp_records').update(payload).eq('id',editing.id).select('id').single():await db.from('erp_records').insert(payload).select('id').single();if(result.error)throw result.error;if(!result.data)throw new Error('The database did not confirm the save.');closeModal();await load();}catch(err){$('formMsg').innerHTML='<div class="error">Save failed: '+esc(err.message)+'</div>';}finally{b.disabled=false;b.textContent='Save record';}};
+(async()=>{const {data:{session}}=await db.auth.getSession();if(session)showApp();else showAuth();})();
+</script></body></html>
