@@ -145,9 +145,14 @@ function table(rows,type){
  return '<table><thead><tr>'+heads+'</tr></thead><tbody>'+body+'</tbody></table>';
 }
 async function deleteRecord(t,id){
+ if(!sb){alert('Database connection is not available. Please sign in again.');return}
  if(!confirm('Delete this '+t+' record? This cannot be undone.'))return;
- const {error}=await sb.from('erp_records').delete().eq('id',id).eq('module',t);
- if(error){alert('Delete failed: '+error.message);return}await loadAll();
+ try{
+  const {data,error}=await sb.from('erp_records').delete().eq('id',id).eq('module',t).select('id').maybeSingle();
+  if(error)throw error;
+  if(!data){alert('Nothing was deleted. The record may not exist, or Supabase Row Level Security is blocking DELETE for this signed-in user. Check the erp_records DELETE policy in Supabase.');return}
+  await loadAll();
+ }catch(err){alert('Delete failed: '+(err?.message||String(err)))}
 }
 document.getElementById('recordForm').addEventListener('submit',async e=>{
  e.preventDefault();e.stopImmediatePropagation();
@@ -170,8 +175,9 @@ document.getElementById('recordForm').addEventListener('submit',async e=>{
  try{
   let result;
   if(editRecordId){
-   const {error}=await sb.from('erp_records').update({payload:r}).eq('id',editRecordId).eq('module',formType);
+   const {data,error}=await sb.from('erp_records').update({payload:r}).eq('id',editRecordId).eq('module',formType).select('id').maybeSingle();
    if(error)throw error;
+   if(!data)throw new Error('No record was updated. The record may not exist, or Supabase Row Level Security is blocking UPDATE for this signed-in user. Check the erp_records UPDATE policy in Supabase.');
   }else{
    const {error}=await sb.from('erp_records').insert({module:formType,payload:r});
    if(error)throw error;
