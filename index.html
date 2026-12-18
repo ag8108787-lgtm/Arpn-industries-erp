@@ -40,7 +40,7 @@ input,select{width:100%;padding:10px;border:1px solid #dce2eb;border-radius:8px;
 </section>
 <div id="app" class="hidden">
 <div class="layout"><aside><div class="navlabel">WORKSPACE</div><nav id="nav">
-<button class="active" data-page="Dashboard">▦ &nbsp; Dashboard</button><button data-page="Orders">🛒 &nbsp; Orders</button><button data-page="Sales">▤ &nbsp; Sales</button><button data-page="Purchases">📥 &nbsp; Purchases</button><button data-page="Expenses">₹ &nbsp; Expenses</button><button data-page="Inventory">▣ &nbsp; Inventory</button><button data-page="Production">⚙ &nbsp; Production</button><button data-page="Reports">▥ &nbsp; Reports</button><button data-page="Settings">⚙ &nbsp; Settings</button>
+<button class="active" data-page="Dashboard">▦ &nbsp; Dashboard</button><button data-page="Orders">🛒 &nbsp; Orders</button><button data-page="Sales">▤ &nbsp; Sales</button><button data-page="Purchases">📥 &nbsp; Purchases</button><button data-page="Expenses">₹ &nbsp; Expenses</button><button data-page="Inventory" onclick="showInventory()">▣ &nbsp; Inventory</button><button data-page="Production">⚙ &nbsp; Production</button><button data-page="Reports">▥ &nbsp; Reports</button><button data-page="Settings">⚙ &nbsp; Settings</button>
 </nav></aside><main id="main"></main></div>
 </div>
 <div class="modal" id="modal"><div class="dialog"><div class="dialoghead"><h2 id="modalTitle">Add record</h2><button class="close" onclick="closeModal()">✕</button></div><form id="recordForm"><div class="formgrid" id="formFields"></div><div class="hint" id="gstHint">GST is calculated as a draft estimate. Confirm your GSTIN, HSN and applicable tax rate with your accountant before issuing invoices.</div><div class="actions"><button type="button" class="btn light" onclick="closeModal()">Cancel</button><button class="btn" type="submit">Save record</button></div></form></div></div>
@@ -200,6 +200,14 @@ table=function(rows,type){
 </script>
 
 <script>
+/* Inventory-specific fallback with visible error reporting for mobile troubleshooting. */
+function showInventory(){
+ page='Inventory';
+ try{render();}
+ catch(error){
+  document.getElementById('main').innerHTML='<div class="panel"><h2>Inventory could not load</h2><p>'+String(error?.message||error)+'</p><p>Please share this message.</p></div>';
+ }
+}
 /* Reliable mobile/desktop navigation fallback: delegate clicks from the nav container. */
 document.getElementById('nav')?.addEventListener('click',function(event){
  const button=event.target.closest('button[data-page]');
